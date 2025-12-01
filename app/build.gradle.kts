@@ -2,7 +2,7 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
-    id("com.google.devtools.ksp")
+    alias(libs.plugins.ksp)
 }
 
 android {
@@ -40,10 +40,10 @@ android {
     buildFeatures {
         compose = true
     }
-    room {
-        schemaDirectory("$projectDir/schemas")
-        generateKotlin = true
-    }
+//    room {
+//        schemaDirectory("$projectDir/schemas")
+//        generateKotlin = true
+//    }
 }
 
 dependencies {
@@ -54,11 +54,41 @@ dependencies {
     implementation("androidx.room:room-ktx:$roomVersion") // For Coroutines support
     ksp("androidx.room:room-compiler:$roomVersion")
 
+    // Document file
+    implementation("androidx.documentfile:documentfile:1.1.0")
+
+    // EPUB Parsing
+    implementation(libs.epublib.core) {
+        exclude(group = "org.slf4j")
+        exclude(group = "xmlpull")
+    }
+    implementation(libs.slf4j.android)
+
+    // PDF Viewer
+    implementation("com.github.barteksc:android-pdf-viewer:2.8.2")
+
+
     // Jetpack Compose (UI)
     implementation("androidx.compose.ui:ui:1.6.0")
+    implementation(libs.androidx.lifecycle.viewmodel.compose)
+    implementation(libs.androidx.navigation.compose)
 
     // Serialization (optional but recommended for JSON fields like 'locator')
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.6.0")
+
+    // javax Inject
+    implementation("javax.inject:javax.inject:1")
+
+    // WorkManager
+    implementation(libs.androidx.work.runtime.ktx)
+
+    // Coil for image loading and Material Icons for icons
+    implementation(libs.coil.compose)
+    implementation(libs.androidx.material.icons.extended)
+
+    // Datastore for Saving Preferences
+    implementation(libs.androidx.datastore.preferences)
+
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
